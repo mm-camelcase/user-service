@@ -68,6 +68,8 @@ A GitHub Actions workflow runs on pushes and pull requests to `main`:
 2. **Docker**: a Docker image is built from the JAR and pushed to Docker Hub and Amazon ECR.
 3. **Helm**: the chart in `helm/` is versioned, packaged and pushed to `oci://ghcr.io/mm-camelcase/helm-charts`.
 
+A pull request runs step 1 only. Steps 2 and 3 publish, so they run only on a push to `main`.
+
 ## Helm Integration 
 
 The chart package is not public. You need a token to pull it.
