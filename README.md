@@ -59,6 +59,7 @@ Here are some commonly used Gradle commands for managing your Spring Boot projec
 - ``./gradlew bootJar`` - Packages the application as an executable JAR.
 - ``./gradlew dependencies`` - Displays the dependency tree for your project.
 - ``./gradlew clean build --refresh-dependencies`` - Refresh the Gradle dependencies (useful for build or dependency issues).
+- ``make check`` - The one check command. It runs ``./gradlew build``.
 
 ## CI/CD Pipeline
 
