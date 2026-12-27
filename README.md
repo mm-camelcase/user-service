@@ -150,3 +150,5 @@ Used by:
 ## Licence
 
 [MIT](LICENSE)
+
+<!-- Publish guard test. Not for merging. -->
