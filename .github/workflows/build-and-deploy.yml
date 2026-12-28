@@ -16,6 +16,9 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # Least access: this job only reads the code.
+    permissions:
+      contents: read
 
     steps:
       - name: Checkout source code
@@ -150,6 +153,10 @@ jobs:
     needs: push  # Ensures this job runs after 'docker' completes
     # Publish only on a push to main, the same guard as the push job.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    # Least access: read the code, and write the Helm chart to the GitHub Container Registry.
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Checkout source code
