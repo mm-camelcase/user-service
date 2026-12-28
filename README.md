@@ -28,7 +28,7 @@
 
 - **Three profiles from one build.** With no profile set it uses an in-memory H2 database and allows all requests. With the `demo` profile it uses PostgreSQL and checks Keycloak tokens. The profiles are in [`application.yml`](src/main/resources/application.yml).
 - **Roles from the token.** [`CustomJwtAuthenticationConverter`](src/main/java/com/mm/user/config/CustomJwtAuthenticationConverter.java) reads the client roles from the Keycloak token. [`UserController`](src/main/java/com/mm/user/controller/UserController.java) lets `api-viewer` and `api-editor` read, and only `api-editor` write.
-- **A pipeline that publishes only from `main`.** [`build-and-deploy.yml`](.github/workflows/build-and-deploy.yml) builds and tests on every push and pull request to `main`. Only a push to `main` pushes the Docker image and the Helm chart.
+- **A pipeline that publishes only from `main`, after an approval.** [`build-and-deploy.yml`](.github/workflows/build-and-deploy.yml) builds and tests on every push and pull request to `main`. Only a push to `main` pushes the Docker image and the Helm chart, and it waits for the repo owner's approval first.
 - **A Helm chart and a Skaffold file.** The chart is in [`helm/`](helm/). [`skaffold.yaml`](skaffold.yaml) deploys local changes with it.
 
 ## Run it
@@ -89,10 +89,11 @@ Set in [`application.yml`](src/main/resources/application.yml).
 A GitHub Actions workflow, [`build-and-deploy.yml`](.github/workflows/build-and-deploy.yml), runs on pushes and pull requests to `main`:
 
 1. **Build**: Gradle builds the JAR and runs the tests.
-2. **Docker**: a Docker image is built from the JAR and pushed to Docker Hub and Amazon ECR.
-3. **Helm**: the chart in `helm/` is versioned, packaged and pushed to `oci://ghcr.io/mm-camelcase/helm-charts`.
+2. **Approval**: the run waits until the repo owner approves it.
+3. **Docker**: a Docker image is built from the JAR and pushed to Docker Hub and Amazon ECR.
+4. **Helm**: the chart in `helm/` is versioned, packaged and pushed to `oci://ghcr.io/mm-camelcase/helm-charts`.
 
-A pull request runs step 1 only. Steps 2 and 3 publish, so they run only on a push to `main`.
+A pull request runs step 1 only. Steps 3 and 4 publish, so steps 2 to 4 run only on a push to `main`.
 
 ## Helm chart
 
