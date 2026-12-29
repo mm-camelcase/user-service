@@ -47,7 +47,6 @@ spring:
     driver-class-name: org.postgresql.Driver
     username: ${RDS_USER_DB_USERNAME}
     password: ${RDS_USER_DB_PASSWORD}
-    #password: secure-password
     hikari:
       maximum-pool-size: 10
       minimum-idle: 2
