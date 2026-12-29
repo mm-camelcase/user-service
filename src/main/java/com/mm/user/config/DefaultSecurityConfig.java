@@ -6,8 +6,9 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.web.SecurityFilterChain;
 
+// Open to everyone, for local runs. It is on only when a person names the profile.
 @Configuration
-@Profile("default")
+@Profile("noauth")
 public class DefaultSecurityConfig {
 
     @Bean
