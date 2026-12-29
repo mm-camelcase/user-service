@@ -14,7 +14,7 @@ A small users API in Spring Boot 3 and Java 17. It is a public demo, used to tes
 - Allowed direction: `controller` -> `service` -> `repository` -> `model`. `model` and `config` import nothing else in this repo.
 - A controller takes and returns plain request and response classes, not JPA entities. Only `service` and `repository` use the entities in `model`.
 - A class gets what it depends on through its constructor, not through an `@Autowired` field.
-- Today there is no `service` package. `UserController` calls `UserRepository` directly, takes and returns the `User` entity, and gets the repository through an `@Autowired` field. Do not copy it.
+- `UserRequest` and `UserResponse` are in `service`, so the service can use them without importing `controller`.
 - New code goes in the layer that owns the job. No source file over 400 lines.
 - Checked by: review. There is no layering test yet.
 

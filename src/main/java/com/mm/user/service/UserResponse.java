@@ -1,0 +1,13 @@
+package com.mm.user.service;
+
+import com.mm.user.model.User;
+
+/**
+ * What the API returns for a user.
+ */
+public record UserResponse(Long id, String name, String email) {
+
+    static UserResponse from(User user) {
+        return new UserResponse(user.getId(), user.getName(), user.getEmail());
+    }
+}
