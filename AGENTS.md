@@ -6,8 +6,8 @@ A small users API in Spring Boot 3 and Java 17. It is a public demo, used to tes
 
 - Check everything: `make check`. It runs `./gradlew build`: compile, the tests and the JAR. It needs no Docker, Helm or cloud account.
 - Run one test class: `./gradlew test --tests 'com.mm.user.UserApplicationTests'`
-- Run locally: `./gradlew bootRun`, then open http://localhost:8080/. With no profile set it uses an in-memory H2 database and asks for no token.
-- The only test today loads the Spring context in the default profile. It does not call the API or check the security rules.
+- Run locally: `./gradlew bootRun`, then open http://localhost:8080/. The profile decides the database and the sign-in: see Profiles in `README.md`.
+- The tests use H2. None of them uses the `devenv` or `demo` profile, PostgreSQL or Keycloak.
 
 ## Layering
 
@@ -50,4 +50,4 @@ A small users API in Spring Boot 3 and Java 17. It is a public demo, used to tes
 
 - `README.md`: how to run it, the profiles, the branches, the pipeline, and the repos that use this one.
 - `.github/workflows/build-and-deploy.yml`: what a push to `main` publishes, and the guard that stops a pull request after the build.
-- `src/main/resources/application.yml`: the three profiles.
+- `src/main/resources/application.yml`: the default, `devenv` and `demo` profiles. The open `noauth` profile is in `config/DefaultSecurityConfig.java`. To call the API with no token: `./gradlew bootRun --args='--spring.profiles.active=noauth'`.
