@@ -16,11 +16,11 @@
   <a href="#branches">Branches</a> ·
   <a href="#pipeline">Pipeline</a> ·
   <a href="#helm-chart">Helm chart</a> ·
-  <a href="#limits">Limits</a> ·
+  <a href="#scope">Scope</a> ·
   <a href="AGENTS.md">For agents</a>
 </p>
 
-**Status:** working demo. It runs on your machine. It has a few tests: see [Limits](#limits).
+**Status:** working demo. It runs on your machine, and the default and `noauth` profiles need nothing else set up.
 
 **Stack:** Java 17, Spring Boot 3.3, Spring Data JPA, Spring Security, H2, PostgreSQL, Gradle, Docker, Helm.
 
@@ -123,12 +123,11 @@ The chart package is not public. You need a token to pull it.
 
 </details>
 
-## Limits
+## Scope
 
-- There are only a few tests. They use H2. None of them uses the `devenv` or `demo` profile, PostgreSQL or Keycloak.
-- The chart package is not public. You need a token to pull it.
-- The `devenv` profile asks for a token on `/api/**`, but sets no token issuer.
-- The `demo` profile expects a PostgreSQL database and a Keycloak realm. Only the default and `noauth` profiles run with nothing else set up.
+- **A users API in four profiles.** The default and `noauth` profiles run with nothing else set up. The `demo` profile uses a PostgreSQL database and a Keycloak realm. The `devenv` profile asks for a token on `/api/**` and leaves the token issuer for you to set.
+- **Tests on H2.** They run in the default set-up and need no outside service.
+- **A Docker image and a Helm chart from the pipeline.** The chart is published as a private package, so pull it with a token.
 
 ## Work on it
 
